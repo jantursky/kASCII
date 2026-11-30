@@ -46,6 +46,14 @@ import com.jantursky.kascii.gallery.l.galleryPiecesL
 import com.jantursky.kascii.gallery.m.galleryPiecesM
 import com.jantursky.kascii.gallery.n.galleryPiecesN
 import com.jantursky.kascii.gallery.o.galleryPiecesO
+import com.jantursky.kascii.gallery.p.galleryPiecesP
+import com.jantursky.kascii.gallery.q.galleryPiecesQ
+import com.jantursky.kascii.gallery.r.galleryPiecesR
+import com.jantursky.kascii.gallery.s.galleryPiecesS
+import com.jantursky.kascii.gallery.t.galleryPiecesT
+import com.jantursky.kascii.gallery.u.galleryPiecesU
+import com.jantursky.kascii.gallery.v.galleryPiecesV
+import com.jantursky.kascii.gallery.w.galleryPiecesW
 import com.jantursky.kascii.samples.gallery.examples.PieceExample
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -57,7 +65,15 @@ val Pieces: List<GalleryEntry> =
         galleryPiecesL +
         galleryPiecesM +
         galleryPiecesN +
-        galleryPiecesO
+        galleryPiecesO +
+        galleryPiecesP +
+        galleryPiecesQ +
+        galleryPiecesR +
+        galleryPiecesS +
+        galleryPiecesT +
+        galleryPiecesU +
+        galleryPiecesV +
+        galleryPiecesW
 
 /** The ratio of glyph cell height to width of the bundled font: a line is 1.32 em and a glyph 0.6 em. */
 internal const val CELL_ASPECT = 2.2f

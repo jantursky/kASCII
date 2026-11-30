@@ -134,4 +134,64 @@ internal val PieceSources: Map<String, PieceSource> =
             PieceSource("com.jantursky.kascii.gallery.o", "lanternFestivalPiece", "o/LanternFestival.kt"),
         "vinyl-record" to PieceSource("com.jantursky.kascii.gallery.o", "vinylRecordPiece", "o/VinylRecord.kt"),
         "ocean-waves" to PieceSource("com.jantursky.kascii.gallery.o", "oceanWavesPiece", "o/OceanWaves.kt"),
+        "monorail-city-night" to
+            PieceSource("com.jantursky.kascii.gallery", "monorailCityNightPiece", "p/MonorailCityNight.kt"),
+        "shrine-in-snow" to PieceSource("com.jantursky.kascii.gallery", "shrineInSnowPiece", "p/ShrineInSnow.kt"),
+        "fishing-village-dusk" to
+            PieceSource("com.jantursky.kascii.gallery", "fishingVillageDuskPiece", "p/FishingVillageDusk.kt"),
+        "desert-oasis-night" to
+            PieceSource("com.jantursky.kascii.gallery", "desertOasisNightPiece", "p/DesertOasisNight.kt"),
+        "castle-fireworks" to
+            PieceSource("com.jantursky.kascii.gallery", "castleFireworksPiece", "p/CastleFireworks.kt"),
+        "cyberpunk-alley" to PieceSource("com.jantursky.kascii.gallery", "cyberpunkAlleyPiece", "q/CyberpunkAlley.kt"),
+        "spaceport-arrival" to
+            PieceSource("com.jantursky.kascii.gallery", "spaceportArrivalPiece", "q/SpaceportArrival.kt"),
+        "haunted-house-storm" to
+            PieceSource("com.jantursky.kascii.gallery", "hauntedHouseStormPiece", "q/HauntedHouseStorm.kt"),
+        "barn-sunrise" to PieceSource("com.jantursky.kascii.gallery", "barnSunrisePiece", "q/BarnSunrise.kt"),
+        "mountain-cable-car" to
+            PieceSource("com.jantursky.kascii.gallery", "mountainCableCarPiece", "q/MountainCableCar.kt"),
+        "pagoda-moon-garden" to
+            PieceSource("com.jantursky.kascii.gallery", "pagodaMoonGardenPiece", "q/PagodaMoonGarden.kt"),
+        "beach-bonfire" to PieceSource("com.jantursky.kascii.gallery", "beachBonfirePiece", "r/BeachBonfire.kt"),
+        "ice-fishing-night" to
+            PieceSource("com.jantursky.kascii.gallery", "iceFishingNightPiece", "r/IceFishingNight.kt"),
+        "blacksmith-forge" to
+            PieceSource("com.jantursky.kascii.gallery", "blacksmithForgePiece", "r/BlacksmithForge.kt"),
+        "greenhouse-rain" to PieceSource("com.jantursky.kascii.gallery", "greenhouseRainPiece", "r/GreenhouseRain.kt"),
+        "dock-thunderstorm" to
+            PieceSource("com.jantursky.kascii.gallery", "dockThunderstormPiece", "r/DockThunderstorm.kt"),
+        "camping-milky-way" to
+            PieceSource("com.jantursky.kascii.gallery", "campingMilkyWayPiece", "r/CampingMilkyWay.kt"),
+        "hummingbird" to PieceSource("com.jantursky.kascii.gallery", "hummingbirdPiece", "s/Hummingbird.kt"),
+        "bat-cave" to PieceSource("com.jantursky.kascii.gallery", "batCavePiece", "s/BatCave.kt"),
+        "octopus" to PieceSource("com.jantursky.kascii.gallery", "octopusPiece", "s/Octopus.kt"),
+        "waterfall-mist" to PieceSource("com.jantursky.kascii.gallery", "waterfallMistPiece", "s/WaterfallMist.kt"),
+        "prairie-thunderstorm" to PieceSource("com.jantursky.kascii.gallery", "prairieStormPiece", "s/PrairieStorm.kt"),
+        "autumn-leaves" to PieceSource("com.jantursky.kascii.gallery", "autumnLeavesPiece", "s/AutumnLeaves.kt"),
+        "plasma-ball" to PieceSource("com.jantursky.kascii.gallery", "plasmaBallPiece", "t/PlasmaBall.kt"),
+        "window-rain" to PieceSource("com.jantursky.kascii.gallery", "windowRainPiece", "t/WindowRain.kt"),
+        "smoke-rings" to PieceSource("com.jantursky.kascii.gallery", "smokeRingsPiece", "t/SmokeRings.kt"),
+        "kaleidoscope" to PieceSource("com.jantursky.kascii.gallery", "kaleidoscopePiece", "t/Kaleidoscope.kt"),
+        "julia-morph" to PieceSource("com.jantursky.kascii.gallery", "juliaMorphPiece", "t/JuliaMorph.kt"),
+        "warp-tunnel-plasma" to
+            PieceSource("com.jantursky.kascii.gallery", "warpTunnelPlasmaPiece", "t/WarpTunnelPlasma.kt"),
+        "l-system-fern" to PieceSource("com.jantursky.kascii.gallery", "lSystemFernPiece", "u/LSystemFern.kt"),
+        "lissajous-weave" to PieceSource("com.jantursky.kascii.gallery", "lissajousWeavePiece", "u/LissajousWeave.kt"),
+        "newtons-cradle" to PieceSource("com.jantursky.kascii.gallery", "newtonsCradlePiece", "u/NewtonsCradle.kt"),
+        "pendulum-wave" to PieceSource("com.jantursky.kascii.gallery", "pendulumWavePiece", "u/PendulumWave.kt"),
+        "billiards-break" to PieceSource("com.jantursky.kascii.gallery", "billiardsBreakPiece", "u/BilliardsBreak.kt"),
+        "dodecahedron" to PieceSource("com.jantursky.kascii.gallery", "dodecahedronPiece", "v/Dodecahedron.kt"),
+        "wireframe-globe" to PieceSource("com.jantursky.kascii.gallery", "wireframeGlobePiece", "v/WireframeGlobe.kt"),
+        "helix-staircase" to PieceSource("com.jantursky.kascii.gallery", "helixStaircasePiece", "v/HelixStaircase.kt"),
+        "black-hole" to PieceSource("com.jantursky.kascii.gallery", "blackHolePiece", "v/BlackHole.kt"),
+        "comet-pass" to PieceSource("com.jantursky.kascii.gallery", "cometPassPiece", "v/CometPass.kt"),
+        "binary-stars" to PieceSource("com.jantursky.kascii.gallery", "binaryStarsPiece", "v/BinaryStars.kt"),
+        "pocket-watch" to PieceSource("com.jantursky.kascii.gallery", "pocketWatchPiece", "w/PocketWatch.kt"),
+        "music-box" to PieceSource("com.jantursky.kascii.gallery", "musicBoxPiece", "w/MusicBox.kt"),
+        "brass-telescope" to PieceSource("com.jantursky.kascii.gallery", "brassTelescopePiece", "w/BrassTelescope.kt"),
+        "hot-air-balloon-festival" to
+            PieceSource("com.jantursky.kascii.gallery", "hotAirBalloonFestivalPiece", "p/HotAirBalloonFestival.kt"),
+        "flow-field-particles" to
+            PieceSource("com.jantursky.kascii.gallery", "flowFieldParticlesPiece", "u/FlowFieldParticles.kt"),
     )

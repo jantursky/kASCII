@@ -4,6 +4,12 @@ All notable changes to kASCII are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Added
+
+- Forty-five more animated pieces in `kascii-gallery`. Eighteen scenes: hot air balloon festival, monorail city at night, Japanese shrine in snow, fishing village at dusk, desert oasis at night, castle with fireworks, cyberpunk alley, spaceport arrival, haunted house storm, barn at sunrise, mountain cable car, pagoda moon garden, beach bonfire, ice fishing at night, blacksmith forge, greenhouse in rain, dock in a thunderstorm and camping under the Milky Way. Three creatures (hummingbird, bat cave, octopus), three nature pieces (waterfall mist, prairie thunderstorm, autumn leaves), three effects (plasma ball, window rain, smoke rings), three shaders (kaleidoscope, Julia morph, warp tunnel plasma), three generative pieces (L-system fern, Lissajous weave, flow field particles), three physics pieces (Newton's cradle, pendulum wave, billiards break), three shapes (dodecahedron, wireframe globe, helix staircase), three space pieces (black hole, comet pass, binary stars) and three objects (pocket watch, music box, brass telescope).
+
+### Changed
+
 - The Firefox project runs in its own job, outside the demo gate, until its failure on the Linux runner is fixed.
 
 ## [1.2.0] - 2026-11-25

@@ -17,7 +17,7 @@ class CatalogTest {
 
     @Test
     fun everyPieceHasAPage() {
-        assertEquals(91, Pieces.size)
+        assertEquals(136, Pieces.size)
         Pieces.forEach { assertEquals(Group.Pieces, pageFor(it.id).group) }
     }
 

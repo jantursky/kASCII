@@ -614,3 +614,305 @@ public final class com/jantursky/kascii/gallery/o/VinylRecordKt {
 	public static synthetic fun vinylRecordPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
 }
 
+public final class com/jantursky/kascii/gallery/p/CastleFireworksKt {
+	public static final fun AsciiCastleFireworks (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun castleFireworksPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun castleFireworksPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/p/CatalogPKt {
+	public static final fun getGalleryPiecesP ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/p/DesertOasisNightKt {
+	public static final fun AsciiDesertOasisNight (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun desertOasisNightPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun desertOasisNightPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/p/FishingVillageDuskKt {
+	public static final fun AsciiFishingVillageDusk (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun fishingVillageDuskPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun fishingVillageDuskPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/p/HotAirBalloonFestivalKt {
+	public static final fun AsciiHotAirBalloonFestival (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun hotAirBalloonFestivalPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun hotAirBalloonFestivalPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/p/MonorailCityNightKt {
+	public static final fun AsciiMonorailCityNight (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun monorailCityNightPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun monorailCityNightPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/p/ShrineInSnowKt {
+	public static final fun AsciiShrineInSnow (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun shrineInSnowPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun shrineInSnowPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/q/BarnSunriseKt {
+	public static final fun AsciiBarnSunrise (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun barnSunrisePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun barnSunrisePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/q/CatalogQKt {
+	public static final fun getGalleryPiecesQ ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/q/CyberpunkAlleyKt {
+	public static final fun AsciiCyberpunkAlley (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun cyberpunkAlleyPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun cyberpunkAlleyPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/q/HauntedHouseStormKt {
+	public static final fun AsciiHauntedHouseStorm (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun hauntedHouseStormPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun hauntedHouseStormPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/q/MountainCableCarKt {
+	public static final fun AsciiMountainCableCar (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun mountainCableCarPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun mountainCableCarPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/q/PagodaMoonGardenKt {
+	public static final fun AsciiPagodaMoonGarden (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun pagodaMoonGardenPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun pagodaMoonGardenPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/q/SpaceportArrivalKt {
+	public static final fun AsciiSpaceportArrival (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun spaceportArrivalPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun spaceportArrivalPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/r/BeachBonfireKt {
+	public static final fun AsciiBeachBonfire (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun beachBonfirePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun beachBonfirePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/r/BlacksmithForgeKt {
+	public static final fun AsciiBlacksmithForge (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun blacksmithForgePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun blacksmithForgePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/r/CampingMilkyWayKt {
+	public static final fun AsciiCampingMilkyWay (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun campingMilkyWayPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun campingMilkyWayPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/r/CatalogRKt {
+	public static final fun getGalleryPiecesR ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/r/DockThunderstormKt {
+	public static final fun AsciiDockThunderstorm (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun dockThunderstormPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun dockThunderstormPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/r/GreenhouseRainKt {
+	public static final fun AsciiGreenhouseRain (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun greenhouseRainPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun greenhouseRainPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/r/IceFishingNightKt {
+	public static final fun AsciiIceFishingNight (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun iceFishingNightPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun iceFishingNightPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/s/AutumnLeavesKt {
+	public static final fun AsciiAutumnLeaves (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun autumnLeavesPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun autumnLeavesPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/s/BatCaveKt {
+	public static final fun AsciiBatCave (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun batCavePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun batCavePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/s/CatalogSKt {
+	public static final fun getGalleryPiecesS ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/s/HummingbirdKt {
+	public static final fun AsciiHummingbird (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun hummingbirdPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun hummingbirdPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/s/OctopusKt {
+	public static final fun AsciiOctopus (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun octopusPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun octopusPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/s/PrairieStormKt {
+	public static final fun AsciiPrairieStorm (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun prairieStormPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun prairieStormPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/s/WaterfallMistKt {
+	public static final fun AsciiWaterfallMist (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun waterfallMistPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun waterfallMistPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/t/CatalogTKt {
+	public static final fun getGalleryPiecesT ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/t/JuliaMorphKt {
+	public static final fun AsciiJuliaMorph (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun juliaMorphPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun juliaMorphPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/t/KaleidoscopeKt {
+	public static final fun AsciiKaleidoscope (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun kaleidoscopePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun kaleidoscopePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/t/PlasmaBallKt {
+	public static final fun AsciiPlasmaBall (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun plasmaBallPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun plasmaBallPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/t/SmokeRingsKt {
+	public static final fun AsciiSmokeRings (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun smokeRingsPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun smokeRingsPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/t/WarpTunnelPlasmaKt {
+	public static final fun AsciiWarpTunnelPlasma (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun warpTunnelPlasmaPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun warpTunnelPlasmaPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/t/WindowRainKt {
+	public static final fun AsciiWindowRain (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun windowRainPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun windowRainPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/u/BilliardsBreakKt {
+	public static final fun AsciiBilliardsBreak (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun billiardsBreakPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun billiardsBreakPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/u/CatalogUKt {
+	public static final fun getGalleryPiecesU ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/u/FlowFieldParticlesKt {
+	public static final fun AsciiFlowFieldParticles (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun flowFieldParticlesPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun flowFieldParticlesPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/u/LSystemFernKt {
+	public static final fun AsciiLSystemFern (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun lSystemFernPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun lSystemFernPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/u/LissajousWeaveKt {
+	public static final fun AsciiLissajousWeave (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun lissajousWeavePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun lissajousWeavePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/u/NewtonsCradleKt {
+	public static final fun AsciiNewtonsCradle (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun newtonsCradlePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun newtonsCradlePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/u/PendulumWaveKt {
+	public static final fun AsciiPendulumWave (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun pendulumWavePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun pendulumWavePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/v/BinaryStarsKt {
+	public static final fun AsciiBinaryStars (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun binaryStarsPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun binaryStarsPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/v/BlackHoleKt {
+	public static final fun AsciiBlackHole (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun blackHolePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun blackHolePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/v/CatalogVKt {
+	public static final fun getGalleryPiecesV ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/v/CometPassKt {
+	public static final fun AsciiCometPass (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun cometPassPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun cometPassPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/v/DodecahedronKt {
+	public static final fun AsciiDodecahedron (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun dodecahedronPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun dodecahedronPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/v/HelixStaircaseKt {
+	public static final fun AsciiHelixStaircase (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun helixStaircasePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun helixStaircasePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/v/WireframeGlobeKt {
+	public static final fun AsciiWireframeGlobe (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun wireframeGlobePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun wireframeGlobePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/w/BrassTelescopeKt {
+	public static final fun AsciiBrassTelescope (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun brassTelescopePiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun brassTelescopePiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/w/CatalogWKt {
+	public static final fun getGalleryPiecesW ()Ljava/util/List;
+}
+
+public final class com/jantursky/kascii/gallery/w/MusicBoxKt {
+	public static final fun AsciiMusicBox (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun musicBoxPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun musicBoxPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
+public final class com/jantursky/kascii/gallery/w/PocketWatchKt {
+	public static final fun AsciiPocketWatch (Landroidx/compose/ui/Modifier;IFLcom/jantursky/kascii/core/Motion;Lcom/jantursky/kascii/compose/AsciiRenderer;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)V
+	public static final fun pocketWatchPiece (I)Lcom/jantursky/kascii/core/AsciiPiece;
+	public static synthetic fun pocketWatchPiece$default (IILjava/lang/Object;)Lcom/jantursky/kascii/core/AsciiPiece;
+}
+
