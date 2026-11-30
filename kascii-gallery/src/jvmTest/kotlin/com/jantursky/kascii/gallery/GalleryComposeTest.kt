@@ -22,6 +22,14 @@ import com.jantursky.kascii.gallery.l.galleryPiecesL
 import com.jantursky.kascii.gallery.m.galleryPiecesM
 import com.jantursky.kascii.gallery.n.galleryPiecesN
 import com.jantursky.kascii.gallery.o.galleryPiecesO
+import com.jantursky.kascii.gallery.p.galleryPiecesP
+import com.jantursky.kascii.gallery.q.galleryPiecesQ
+import com.jantursky.kascii.gallery.r.galleryPiecesR
+import com.jantursky.kascii.gallery.s.galleryPiecesS
+import com.jantursky.kascii.gallery.t.galleryPiecesT
+import com.jantursky.kascii.gallery.u.galleryPiecesU
+import com.jantursky.kascii.gallery.v.galleryPiecesV
+import com.jantursky.kascii.gallery.w.galleryPiecesW
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
@@ -35,7 +43,15 @@ class GalleryComposeTest {
             galleryPiecesL +
             galleryPiecesM +
             galleryPiecesN +
-            galleryPiecesO
+            galleryPiecesO +
+            galleryPiecesP +
+            galleryPiecesQ +
+            galleryPiecesR +
+            galleryPiecesS +
+            galleryPiecesT +
+            galleryPiecesU +
+            galleryPiecesV +
+            galleryPiecesW
 
     @Test
     fun catalogIsNotEmpty() {
