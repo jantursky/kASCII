@@ -8,6 +8,18 @@ All notable changes to kASCII are listed here. The format follows [Keep a Change
 
 - The Firefox project runs in its own job, outside the demo gate, until its failure on the Linux runner is fixed.
 
+## [1.4.0] - 2026-12-07
+
+### Added
+
+- `AsciiImage` takes `adjust` and `fit`. `ImageAdjust` sets brightness, contrast, gamma, invert and a threshold on the tones before glyphs are chosen, without sampling the bitmap again and without changing `SampledColors`. `ImageFit` is `Stretch` (the default, as before), `Fit` (the whole image with paper around it) or `Crop` (covers the modifier). With neither argument the output is unchanged. The JVM signature of `AsciiImage` gains two parameters, so code compiled against an older version must be recompiled.
+
+### Changed
+
+- `AsciiTabs` and `AsciiRadioGroup` are one Tab stop each. Left and Right move the selection inside a tab row, Up, Down, Left and Right inside a radio group, and Home and End jump to the first and last option. Tab now leaves the group instead of stepping through every option, which changes the keyboard order for apps that relied on it.
+- `AsciiDialog` moves keyboard focus to its first button when it opens.
+- The built-in Light and Dark themes use a slightly different accent (Light `#7849ff`, Dark `#8458ff`) and Light a darker warn colour (`#956600`), so accent and warn text reach a 4.5:1 contrast ratio on their paper.
+
 ## [1.3.0] - 2026-11-30
 
 ### Added
