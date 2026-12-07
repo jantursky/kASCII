@@ -10,6 +10,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -91,35 +93,23 @@ public fun AsciiRadioGroup(
 ) {
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
+    val focus = remember { FocusRequester() }
     // With nothing selected the first option carries the focus mark, and the first arrow key selects it.
     val active = selectedIndex.coerceIn(0, (options.size - 1).coerceAtLeast(0))
+    val current = if (selectedIndex in options.indices) selectedIndex else -1
     Column(
         modifier
+            .focusRequester(focus)
             .selectableGroup()
-            .focusGroup(
-                source,
-                options.size,
-                if (selectedIndex in
-                    options.indices
-                ) {
-                    selectedIndex
-                } else {
-                    -1
-                },
-                enabled,
-                GroupKeys.Both,
-                onSelect,
-            ),
+            .focusGroup(source, options.size, current, enabled, GroupKeys.Both, onSelect),
     ) {
         options.forEachIndexed { index, option ->
-            RadioItem(
-                index == selectedIndex,
-                { onSelect(index) },
-                option,
-                Modifier,
-                enabled,
-                focused && index == active,
-            )
+            val select = {
+                // A click takes focus for the group, so the arrow keys work straight after it.
+                focus.requestFocus()
+                onSelect(index)
+            }
+            RadioItem(index == selectedIndex, select, option, Modifier, enabled, focused && index == active)
         }
     }
 }

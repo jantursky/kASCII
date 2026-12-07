@@ -131,6 +131,27 @@ class InterfaceUiTest {
         }
 
     @Test
+    fun clickingATabOrARadioFocusesItsGroupSoArrowsWorkAtOnce() =
+        runUiTest {
+            var tab by mutableStateOf(0)
+            var radio by mutableStateOf(0)
+            setComponent {
+                Column {
+                    AsciiTabs(listOf("One", "Two", "Three"), tab, { tab = it })
+                    AsciiRadioGroup(listOf("A", "B", "C"), radio) { radio = it }
+                }
+            }
+            onNodeWithContentDescription("Two").performClick()
+            assertEquals(1, tab)
+            onNodeWithContentDescription("Two").performKeyInput { pressKey(Key.DirectionRight) }
+            assertEquals(2, tab)
+            onNodeWithContentDescription("B").performClick()
+            assertEquals(1, radio)
+            onNodeWithContentDescription("B").performKeyInput { pressKey(Key.DirectionDown) }
+            assertEquals(2, radio)
+        }
+
+    @Test
     fun radioGroupIsOneStopAndArrowsHomeAndEndMoveTheSelection() =
         runUiTest {
             var selected by mutableStateOf(0)

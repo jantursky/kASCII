@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -29,14 +31,20 @@ public fun AsciiTabs(
 ) {
     val source = remember { MutableInteractionSource() }
     val focused by source.collectIsFocusedAsState()
+    val focus = remember { FocusRequester() }
     Row(
         modifier
+            .focusRequester(focus)
             .selectableGroup()
             .focusGroup(source, tabs.size, selectedIndex, true, GroupKeys.Horizontal, onSelect),
     ) {
         tabs.forEachIndexed { index, tab ->
             val selected = index == selectedIndex
-            AsciiTab(tab, selected, focused && selected) { onSelect(index) }
+            AsciiTab(tab, selected, focused && selected) {
+                // A click takes focus for the row, so the arrow keys work straight after it.
+                focus.requestFocus()
+                onSelect(index)
+            }
         }
     }
 }
