@@ -1,10 +1,12 @@
 package com.jantursky.kascii.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
@@ -14,7 +16,10 @@ import com.jantursky.kascii.compose.LocalKasciiTheme
 import com.jantursky.kascii.core.Grid
 import com.jantursky.kascii.core.KasciiTheme
 
-/** A tab row with an underline: the selected tab is accented over a double rule. Each tab is its own stop. */
+/**
+ * A tab row with an underline: the selected tab is accented over a double rule. The row is one Tab stop: Left and
+ * Right move the selection to the neighbouring tab, Home and End jump to the first and last, and Tab leaves the row.
+ */
 @Composable
 public fun AsciiTabs(
     tabs: List<String>,
@@ -22,8 +27,17 @@ public fun AsciiTabs(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Row(modifier.selectableGroup()) {
-        tabs.forEachIndexed { index, tab -> AsciiTab(tab, index == selectedIndex) { onSelect(index) } }
+    val source = remember { MutableInteractionSource() }
+    val focused by source.collectIsFocusedAsState()
+    Row(
+        modifier
+            .selectableGroup()
+            .focusGroup(source, tabs.size, selectedIndex, true, GroupKeys.Horizontal, onSelect),
+    ) {
+        tabs.forEachIndexed { index, tab ->
+            val selected = index == selectedIndex
+            AsciiTab(tab, selected, focused && selected) { onSelect(index) }
+        }
     }
 }
 
@@ -31,16 +45,18 @@ public fun AsciiTabs(
 private fun AsciiTab(
     label: String,
     selected: Boolean,
+    focused: Boolean,
     onClick: () -> Unit,
 ) {
     val source = remember { MutableInteractionSource() }
-    val state = rememberControlState(source, enabled = true)
+    val state = rememberControlState(source, enabled = true).copy(focused = focused)
     ControlGrid(
         grid = renderTab(label, selected, state, LocalKasciiTheme.current),
         state = state,
         modifier =
             Modifier
                 .semantics { contentDescription = label }
+                .groupItem()
                 .selectable(selected, source, null, true, Role.Tab, onClick),
     )
 }

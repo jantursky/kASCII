@@ -34,8 +34,8 @@ public class KasciiTheme(
             KasciiTheme(
                 ink = Rgb.fromHex("#1d293d"),
                 paper = Rgb.fromHex("#f4f6fb"),
-                accent = Rgb.fromHex("#7f52ff"),
-                palette = listOf("#7f52ff", "#e44857", "#00785a", "#9a6a00").map { Rgb.fromHex(it) },
+                accent = Rgb.fromHex("#7849ff"),
+                palette = listOf("#7849ff", "#e44857", "#00785a", "#956600").map { Rgb.fromHex(it) },
             )
 
         /** Deep-ocean dark page, the native look. */
@@ -43,8 +43,8 @@ public class KasciiTheme(
             KasciiTheme(
                 ink = Rgb.fromHex("#cad5e2"),
                 paper = Rgb.fromHex("#06051d"),
-                accent = Rgb.fromHex("#7f52ff"),
-                palette = listOf("#7f52ff", "#e44857", "#00bc7d", "#f0b100").map { Rgb.fromHex(it) },
+                accent = Rgb.fromHex("#8458ff"),
+                palette = listOf("#8458ff", "#e44857", "#00bc7d", "#f0b100").map { Rgb.fromHex(it) },
             )
 
         /** Green phosphor on near black. */

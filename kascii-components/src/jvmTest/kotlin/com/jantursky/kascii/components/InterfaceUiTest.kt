@@ -106,6 +106,55 @@ class InterfaceUiTest {
         }
 
     @Test
+    fun tabsAreOneStopAndArrowsMoveTheSelection() =
+        runUiTest {
+            var selected by mutableStateOf(0)
+            val before = FocusRequester()
+            setComponent {
+                Column {
+                    AsciiButton("Before", onClick = {}, modifier = Modifier.focusRequester(before))
+                    AsciiTabs(listOf("One", "Two", "Three"), selected, { selected = it })
+                    AsciiButton("After", onClick = {})
+                }
+            }
+            runOnIdle { before.requestFocus() }
+            onNodeWithContentDescription("Before").performKeyInput { pressKey(Key.Tab) }
+            onNodeWithContentDescription("One").assertIsSelected()
+            onNodeWithContentDescription("One").performKeyInput { pressKey(Key.DirectionRight) }
+            assertEquals(1, selected)
+            onNodeWithContentDescription("Two").performKeyInput { pressKey(Key.MoveEnd) }
+            assertEquals(2, selected)
+            onNodeWithContentDescription("Three").performKeyInput { pressKey(Key.DirectionLeft) }
+            assertEquals(1, selected)
+            onNodeWithContentDescription("Two").performKeyInput { pressKey(Key.Tab) }
+            onNodeWithContentDescription("After").assertIsFocused()
+        }
+
+    @Test
+    fun radioGroupIsOneStopAndArrowsHomeAndEndMoveTheSelection() =
+        runUiTest {
+            var selected by mutableStateOf(0)
+            val first = FocusRequester()
+            setComponent {
+                Column {
+                    AsciiRadioGroup(listOf("A", "B", "C"), selected, Modifier.focusRequester(first)) { selected = it }
+                    AsciiButton("After", onClick = {})
+                }
+            }
+            runOnIdle { first.requestFocus() }
+            onNodeWithContentDescription("A").performKeyInput { pressKey(Key.DirectionDown) }
+            assertEquals(1, selected)
+            onNodeWithContentDescription("B").performKeyInput { pressKey(Key.DirectionRight) }
+            assertEquals(2, selected)
+            onNodeWithContentDescription("C").performKeyInput { pressKey(Key.MoveHome) }
+            assertEquals(0, selected)
+            onNodeWithContentDescription("A").performKeyInput { pressKey(Key.MoveEnd) }
+            assertEquals(2, selected)
+            onNodeWithContentDescription("C").performKeyInput { pressKey(Key.Tab) }
+            onNodeWithContentDescription("After").assertIsFocused()
+        }
+
+    @Test
     fun sliderReportsRangeAndAcceptsProgressAndKeys() =
         runUiTest {
             var value by mutableStateOf(0.5f)
@@ -122,6 +171,25 @@ class InterfaceUiTest {
             assertEquals(0.75f, value)
             node.performKeyInput { pressKey(Key.MoveHome) }
             assertEquals(0f, value)
+        }
+
+    @Test
+    fun sliderExposesRangeActionAndPercentToAccessibility() =
+        runUiTest {
+            setComponent { AsciiSlider(0.25f, {}, label = "Volume") }
+            val node = onNodeWithContentDescription("Volume")
+            node.assert(
+                androidx.compose.ui.test.SemanticsMatcher.expectValue(
+                    SemanticsProperties.ProgressBarRangeInfo,
+                    androidx.compose.ui.semantics
+                        .ProgressBarRangeInfo(0.25f, 0f..1f, 0),
+                ),
+            )
+            node.assert(
+                androidx.compose.ui.test.SemanticsMatcher
+                    .keyIsDefined(SemanticsActions.SetProgress),
+            )
+            node.assert(hasStateDescription("25%"))
         }
 
     @Test
@@ -206,5 +274,45 @@ class InterfaceUiTest {
             onNodeWithContentDescription("Yes").performClick()
             assertTrue(confirmed)
             onNodeWithContentDescription("No").assertExists()
+        }
+
+    @Test
+    fun dialogFocusesItsFirstButtonWhenShown() =
+        runUiTest {
+            var open by mutableStateOf(false)
+            setComponent {
+                AsciiButton("Open", onClick = { open = true })
+                if (open) AsciiDialog("Delete", "Sure?", { open = false }, "Yes", {}, dismissLabel = "No")
+            }
+            onNodeWithContentDescription("Open").performClick()
+            waitForIdle()
+            onNodeWithContentDescription("No").assertIsFocused()
+        }
+
+    @Test
+    fun dialogWithoutDismissFocusesConfirm() =
+        runUiTest {
+            setComponent { AsciiDialog("Note", "Saved", {}, "OK", {}) }
+            waitForIdle()
+            onNodeWithContentDescription("OK").assertIsFocused()
+        }
+
+    @Test
+    fun focusReturnsToTheTriggerWhenTheDialogCloses() =
+        runUiTest {
+            var open by mutableStateOf(false)
+            val trigger = FocusRequester()
+            setComponent {
+                AsciiButton("Open", onClick = { open = true }, modifier = Modifier.focusRequester(trigger))
+                if (open) AsciiDialog("Delete", "Sure?", { open = false }, "Yes", { open = false })
+            }
+            runOnIdle { trigger.requestFocus() }
+            onNodeWithContentDescription("Open").assertIsFocused()
+            open = true
+            waitForIdle()
+            onNodeWithContentDescription("Yes").assertIsFocused()
+            onNodeWithContentDescription("Yes").performClick()
+            waitForIdle()
+            onNodeWithContentDescription("Open").assertIsFocused()
         }
 }
