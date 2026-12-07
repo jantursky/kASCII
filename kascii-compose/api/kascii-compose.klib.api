@@ -19,6 +19,48 @@ final enum class com.jantursky.kascii.compose/AsciiRenderer : kotlin/Enum<com.ja
     final fun values(): kotlin/Array<com.jantursky.kascii.compose/AsciiRenderer> // com.jantursky.kascii.compose/AsciiRenderer.values|values#static(){}[0]
 }
 
+final enum class com.jantursky.kascii.compose/ImageFit : kotlin/Enum<com.jantursky.kascii.compose/ImageFit> { // com.jantursky.kascii.compose/ImageFit|null[0]
+    enum entry Crop // com.jantursky.kascii.compose/ImageFit.Crop|null[0]
+    enum entry Fit // com.jantursky.kascii.compose/ImageFit.Fit|null[0]
+    enum entry Stretch // com.jantursky.kascii.compose/ImageFit.Stretch|null[0]
+
+    final val entries // com.jantursky.kascii.compose/ImageFit.entries|#static{}entries[0]
+        final fun <get-entries>(): kotlin.enums/EnumEntries<com.jantursky.kascii.compose/ImageFit> // com.jantursky.kascii.compose/ImageFit.entries.<get-entries>|<get-entries>#static(){}[0]
+
+    final fun valueOf(kotlin/String): com.jantursky.kascii.compose/ImageFit // com.jantursky.kascii.compose/ImageFit.valueOf|valueOf#static(kotlin.String){}[0]
+    final fun values(): kotlin/Array<com.jantursky.kascii.compose/ImageFit> // com.jantursky.kascii.compose/ImageFit.values|values#static(){}[0]
+}
+
+final class com.jantursky.kascii.compose/ImageAdjust { // com.jantursky.kascii.compose/ImageAdjust|null[0]
+    constructor <init>(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin/Boolean = ..., kotlin/Float? = ...) // com.jantursky.kascii.compose/ImageAdjust.<init>|<init>(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Boolean;kotlin.Float?){}[0]
+
+    final val brightness // com.jantursky.kascii.compose/ImageAdjust.brightness|{}brightness[0]
+        final fun <get-brightness>(): kotlin/Float // com.jantursky.kascii.compose/ImageAdjust.brightness.<get-brightness>|<get-brightness>(){}[0]
+    final val contrast // com.jantursky.kascii.compose/ImageAdjust.contrast|{}contrast[0]
+        final fun <get-contrast>(): kotlin/Float // com.jantursky.kascii.compose/ImageAdjust.contrast.<get-contrast>|<get-contrast>(){}[0]
+    final val gamma // com.jantursky.kascii.compose/ImageAdjust.gamma|{}gamma[0]
+        final fun <get-gamma>(): kotlin/Float // com.jantursky.kascii.compose/ImageAdjust.gamma.<get-gamma>|<get-gamma>(){}[0]
+    final val invert // com.jantursky.kascii.compose/ImageAdjust.invert|{}invert[0]
+        final fun <get-invert>(): kotlin/Boolean // com.jantursky.kascii.compose/ImageAdjust.invert.<get-invert>|<get-invert>(){}[0]
+    final val threshold // com.jantursky.kascii.compose/ImageAdjust.threshold|{}threshold[0]
+        final fun <get-threshold>(): kotlin/Float? // com.jantursky.kascii.compose/ImageAdjust.threshold.<get-threshold>|<get-threshold>(){}[0]
+
+    final fun component1(): kotlin/Float // com.jantursky.kascii.compose/ImageAdjust.component1|component1(){}[0]
+    final fun component2(): kotlin/Float // com.jantursky.kascii.compose/ImageAdjust.component2|component2(){}[0]
+    final fun component3(): kotlin/Float // com.jantursky.kascii.compose/ImageAdjust.component3|component3(){}[0]
+    final fun component4(): kotlin/Boolean // com.jantursky.kascii.compose/ImageAdjust.component4|component4(){}[0]
+    final fun component5(): kotlin/Float? // com.jantursky.kascii.compose/ImageAdjust.component5|component5(){}[0]
+    final fun copy(kotlin/Float = ..., kotlin/Float = ..., kotlin/Float = ..., kotlin/Boolean = ..., kotlin/Float? = ...): com.jantursky.kascii.compose/ImageAdjust // com.jantursky.kascii.compose/ImageAdjust.copy|copy(kotlin.Float;kotlin.Float;kotlin.Float;kotlin.Boolean;kotlin.Float?){}[0]
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.jantursky.kascii.compose/ImageAdjust.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.jantursky.kascii.compose/ImageAdjust.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.jantursky.kascii.compose/ImageAdjust.toString|toString(){}[0]
+
+    final object Companion { // com.jantursky.kascii.compose/ImageAdjust.Companion|null[0]
+        final val None // com.jantursky.kascii.compose/ImageAdjust.Companion.None|{}None[0]
+            final fun <get-None>(): com.jantursky.kascii.compose/ImageAdjust // com.jantursky.kascii.compose/ImageAdjust.Companion.None.<get-None>|<get-None>(){}[0]
+    }
+}
+
 final class com.jantursky.kascii.compose/ImageTones { // com.jantursky.kascii.compose/ImageTones|null[0]
     final val colors // com.jantursky.kascii.compose/ImageTones.colors|{}colors[0]
         final fun <get-colors>(): kotlin/IntArray // com.jantursky.kascii.compose/ImageTones.colors.<get-colors>|<get-colors>(){}[0]
@@ -44,6 +86,7 @@ final val com.jantursky.kascii.compose/LocalKasciiTheme // com.jantursky.kascii.
     final fun <get-LocalKasciiTheme>(): androidx.compose.runtime/ProvidableCompositionLocal<com.jantursky.kascii.core/KasciiTheme> // com.jantursky.kascii.compose/LocalKasciiTheme.<get-LocalKasciiTheme>|<get-LocalKasciiTheme>(){}[0]
 final val com.jantursky.kascii.compose/SampledColors // com.jantursky.kascii.compose/SampledColors|{}SampledColors[0]
     final fun <get-SampledColors>(): com.jantursky.kascii.core/ColorMode // com.jantursky.kascii.compose/SampledColors.<get-SampledColors>|<get-SampledColors>(){}[0]
+final val com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageAdjust$stableprop // com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageAdjust$stableprop|#static{}com_jantursky_kascii_compose_ImageAdjust$stableprop[0]
 final val com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageTones$stableprop // com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageTones$stableprop|#static{}com_jantursky_kascii_compose_ImageTones$stableprop[0]
 
 final fun (androidx.compose.ui.graphics/ImageBitmap).com.jantursky.kascii.compose/toTones(kotlin/Int, kotlin/Int, androidx.compose.ui.graphics/Color = ...): com.jantursky.kascii.compose/ImageTones // com.jantursky.kascii.compose/toTones|toTones@androidx.compose.ui.graphics.ImageBitmap(kotlin.Int;kotlin.Int;androidx.compose.ui.graphics.Color){}[0]
@@ -56,9 +99,10 @@ final fun com.jantursky.kascii.compose.resources/com_jantursky_kascii_compose_re
 final fun com.jantursky.kascii.compose.resources/com_jantursky_kascii_compose_resources_Res_string$stableprop_getter(): kotlin/Int // com.jantursky.kascii.compose.resources/com_jantursky_kascii_compose_resources_Res_string$stableprop_getter|com_jantursky_kascii_compose_resources_Res_string$stableprop_getter(){}[0]
 final fun com.jantursky.kascii.compose/AsciiCanvas(com.jantursky.kascii.core/Field, androidx.compose.ui/Modifier?, com.jantursky.kascii.core/Charset?, androidx.compose.ui.unit/Dp, com.jantursky.kascii.core/ColorMode?, kotlin/Float, kotlin/Float, com.jantursky.kascii.core/Motion?, com.jantursky.kascii.compose/AsciiRenderer?, com.jantursky.kascii.core/KasciiTheme?, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int, kotlin/Int) // com.jantursky.kascii.compose/AsciiCanvas|AsciiCanvas(com.jantursky.kascii.core.Field;androidx.compose.ui.Modifier?;com.jantursky.kascii.core.Charset?;androidx.compose.ui.unit.Dp;com.jantursky.kascii.core.ColorMode?;kotlin.Float;kotlin.Float;com.jantursky.kascii.core.Motion?;com.jantursky.kascii.compose.AsciiRenderer?;com.jantursky.kascii.core.KasciiTheme?;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int;kotlin.Int){}[0]
 final fun com.jantursky.kascii.compose/AsciiGridView(com.jantursky.kascii.core/Grid, androidx.compose.ui/Modifier?, com.jantursky.kascii.compose/AsciiRenderer?, com.jantursky.kascii.core/KasciiTheme?, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.jantursky.kascii.compose/AsciiGridView|AsciiGridView(com.jantursky.kascii.core.Grid;androidx.compose.ui.Modifier?;com.jantursky.kascii.compose.AsciiRenderer?;com.jantursky.kascii.core.KasciiTheme?;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
-final fun com.jantursky.kascii.compose/AsciiImage(androidx.compose.ui.graphics/ImageBitmap, androidx.compose.ui/Modifier?, com.jantursky.kascii.core/Charset?, androidx.compose.ui.unit/Dp, com.jantursky.kascii.core/ColorMode?, com.jantursky.kascii.compose/AsciiRenderer?, com.jantursky.kascii.core/KasciiTheme?, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.jantursky.kascii.compose/AsciiImage|AsciiImage(androidx.compose.ui.graphics.ImageBitmap;androidx.compose.ui.Modifier?;com.jantursky.kascii.core.Charset?;androidx.compose.ui.unit.Dp;com.jantursky.kascii.core.ColorMode?;com.jantursky.kascii.compose.AsciiRenderer?;com.jantursky.kascii.core.KasciiTheme?;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
+final fun com.jantursky.kascii.compose/AsciiImage(androidx.compose.ui.graphics/ImageBitmap, androidx.compose.ui/Modifier?, com.jantursky.kascii.core/Charset?, androidx.compose.ui.unit/Dp, com.jantursky.kascii.core/ColorMode?, com.jantursky.kascii.compose/AsciiRenderer?, com.jantursky.kascii.core/KasciiTheme?, kotlin/String?, com.jantursky.kascii.compose/ImageAdjust?, com.jantursky.kascii.compose/ImageFit?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.jantursky.kascii.compose/AsciiImage|AsciiImage(androidx.compose.ui.graphics.ImageBitmap;androidx.compose.ui.Modifier?;com.jantursky.kascii.core.Charset?;androidx.compose.ui.unit.Dp;com.jantursky.kascii.core.ColorMode?;com.jantursky.kascii.compose.AsciiRenderer?;com.jantursky.kascii.core.KasciiTheme?;kotlin.String?;com.jantursky.kascii.compose.ImageAdjust?;com.jantursky.kascii.compose.ImageFit?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.jantursky.kascii.compose/AsciiPieceView(com.jantursky.kascii.core/AsciiPiece, androidx.compose.ui/Modifier?, kotlin/Float, com.jantursky.kascii.core/Motion?, com.jantursky.kascii.compose/AsciiRenderer?, com.jantursky.kascii.core/KasciiTheme?, kotlin/String?, androidx.compose.runtime/Composer?, kotlin/Int, kotlin/Int) // com.jantursky.kascii.compose/AsciiPieceView|AsciiPieceView(com.jantursky.kascii.core.AsciiPiece;androidx.compose.ui.Modifier?;kotlin.Float;com.jantursky.kascii.core.Motion?;com.jantursky.kascii.compose.AsciiRenderer?;com.jantursky.kascii.core.KasciiTheme?;kotlin.String?;androidx.compose.runtime.Composer?;kotlin.Int;kotlin.Int){}[0]
 final fun com.jantursky.kascii.compose/ProvideKasciiTheme(com.jantursky.kascii.core/KasciiTheme, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // com.jantursky.kascii.compose/ProvideKasciiTheme|ProvideKasciiTheme(com.jantursky.kascii.core.KasciiTheme;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageAdjust$stableprop_getter(): kotlin/Int // com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageAdjust$stableprop_getter|com_jantursky_kascii_compose_ImageAdjust$stableprop_getter(){}[0]
 final fun com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageTones$stableprop_getter(): kotlin/Int // com.jantursky.kascii.compose/com_jantursky_kascii_compose_ImageTones$stableprop_getter|com_jantursky_kascii_compose_ImageTones$stableprop_getter(){}[0]
 final fun com.jantursky.kascii.compose/kasciiFontFamily(androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.ui.text.font/FontFamily // com.jantursky.kascii.compose/kasciiFontFamily|kasciiFontFamily(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
 final fun com.jantursky.kascii.compose/kasciiThemeOf(androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color, androidx.compose.ui.graphics/Color = ..., kotlin.collections/List<androidx.compose.ui.graphics/Color> = ...): com.jantursky.kascii.core/KasciiTheme // com.jantursky.kascii.compose/kasciiThemeOf|kasciiThemeOf(androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;androidx.compose.ui.graphics.Color;kotlin.collections.List<androidx.compose.ui.graphics.Color>){}[0]

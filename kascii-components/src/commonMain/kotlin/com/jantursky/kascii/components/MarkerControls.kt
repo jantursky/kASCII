@@ -1,13 +1,17 @@
 package com.jantursky.kascii.components
 
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -48,19 +52,37 @@ public fun AsciiRadio(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
 ) {
+    RadioItem(selected, onClick, label, modifier, enabled, groupFocused = null)
+}
+
+/** [groupFocused] is null for a standalone radio, which takes focus itself, and the group's focus for a member. */
+@Composable
+private fun RadioItem(
+    selected: Boolean,
+    onClick: () -> Unit,
+    label: String,
+    modifier: Modifier,
+    enabled: Boolean,
+    groupFocused: Boolean?,
+) {
     val source = remember { MutableInteractionSource() }
-    val state = rememberControlState(source, enabled)
+    val own = rememberControlState(source, enabled)
+    val state = if (groupFocused == null) own else own.copy(focused = groupFocused && enabled)
     ControlGrid(
         grid = renderMarkerRow(RADIO_MARKERS, selected, label, state, LocalKasciiTheme.current),
         state = state,
         modifier =
             modifier
                 .semantics { contentDescription = label }
+                .then(if (groupFocused == null) Modifier else Modifier.groupItem())
                 .selectable(selected, source, null, enabled, Role.RadioButton, onClick),
     )
 }
 
-/** A vertical group of radio buttons, one per entry of [options]. */
+/**
+ * A vertical group of radio buttons, one per entry of [options]. The group is one Tab stop: Up, Down, Left and
+ * Right move the selection to the neighbouring option, Home and End jump to the first and last, and Tab leaves it.
+ */
 @Composable
 public fun AsciiRadioGroup(
     options: List<String>,
@@ -69,9 +91,25 @@ public fun AsciiRadioGroup(
     enabled: Boolean = true,
     onSelect: (Int) -> Unit,
 ) {
-    Column(modifier.selectableGroup()) {
+    val source = remember { MutableInteractionSource() }
+    val focused by source.collectIsFocusedAsState()
+    val focus = remember { FocusRequester() }
+    // With nothing selected the first option carries the focus mark, and the first arrow key selects it.
+    val active = selectedIndex.coerceIn(0, (options.size - 1).coerceAtLeast(0))
+    val current = if (selectedIndex in options.indices) selectedIndex else -1
+    Column(
+        modifier
+            .focusRequester(focus)
+            .selectableGroup()
+            .focusGroup(source, options.size, current, enabled, GroupKeys.Both, onSelect),
+    ) {
         options.forEachIndexed { index, option ->
-            AsciiRadio(index == selectedIndex, { onSelect(index) }, option, enabled = enabled)
+            val select = {
+                // A click takes focus for the group, so the arrow keys work straight after it.
+                focus.requestFocus()
+                onSelect(index)
+            }
+            RadioItem(index == selectedIndex, select, option, Modifier, enabled, focused && index == active)
         }
     }
 }

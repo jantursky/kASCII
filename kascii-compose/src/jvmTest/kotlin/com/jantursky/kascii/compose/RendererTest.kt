@@ -145,6 +145,132 @@ class RendererTest {
             assertEquals(220, capture().countOf(Paper, 10, 0, 20, 22))
         }
 
+    private fun solid(
+        width: Int,
+        height: Int,
+        color: Color = Color.White,
+    ) = ImageBitmap(width, height).also {
+        Canvas(it).drawRect(0f, 0f, width.toFloat(), height.toFloat(), Paint().apply { this.color = color })
+    }
+
+    @Test
+    fun anImageWithTheDefaultAdjustAndFitDrawsAsBefore() {
+        val bitmap = ImageBitmap(20, 10)
+        Canvas(bitmap).drawRect(0f, 0f, 10f, 10f, Paint().apply { color = Color.White })
+
+        fun drawn(extra: Boolean) =
+            snapshot(20, 22) {
+                if (extra) {
+                    AsciiImage(
+                        bitmap,
+                        Modifier.size(20.dp, 22.dp),
+                        Charsets.Blocks,
+                        10.dp,
+                        renderer = AsciiRenderer.Cpu,
+                        adjust = ImageAdjust.None,
+                        fit = ImageFit.Stretch,
+                    )
+                } else {
+                    AsciiImage(
+                        bitmap,
+                        Modifier.size(20.dp, 22.dp),
+                        Charsets.Blocks,
+                        10.dp,
+                        renderer = AsciiRenderer.Cpu,
+                    )
+                }
+            }
+        assertEquals(0, drawn(true).pixelsDifferentFrom(drawn(false)))
+    }
+
+    @Test
+    fun invertSwapsInkAndPaper() =
+        runAsciiTest(20, 22) {
+            val bitmap = ImageBitmap(20, 10)
+            Canvas(bitmap).drawRect(0f, 0f, 10f, 10f, Paint().apply { color = Color.White })
+            setAsciiContent {
+                AsciiImage(
+                    bitmap,
+                    Modifier.size(20.dp, 22.dp),
+                    Charsets.Blocks,
+                    10.dp,
+                    renderer = AsciiRenderer.Cpu,
+                    adjust = ImageAdjust(invert = true),
+                )
+            }
+            waitUntil(timeoutMillis = 5_000) {
+                mainClock.advanceTimeByFrame()
+                capture().countOf(Ink, 10, 0, 20, 22) == 220
+            }
+            assertEquals(220, capture().countOf(Paper, 0, 0, 10, 22))
+        }
+
+    @Test
+    fun adjustingTonesKeepsTheSampledColors() =
+        runAsciiTest(10, 22) {
+            // A red pixel is a weak tone on a dark paper. Brightness lifts it to a full block, and the block stays red.
+            setAsciiContent {
+                AsciiImage(
+                    solid(10, 22, Color.Red),
+                    Modifier.size(10.dp, 22.dp),
+                    Charsets.Blocks,
+                    10.dp,
+                    colorMode = SampledColors,
+                    renderer = AsciiRenderer.Cpu,
+                    adjust = ImageAdjust(brightness = 1f),
+                )
+            }
+            waitUntil(timeoutMillis = 5_000) {
+                mainClock.advanceTimeByFrame()
+                capture().countOf(Color.Red) == 220
+            }
+            assertEquals(0, capture().countOf(Ink))
+        }
+
+    @Test
+    fun fitKeepsTheAspectAndLeavesPaperAround() =
+        runAsciiTest(20, 66) {
+            // A 2:1 image in a 20 x 66 view: the middle row shows it, the rows above and below are paper.
+            setAsciiContent {
+                AsciiImage(
+                    solid(20, 10),
+                    Modifier.size(20.dp, 66.dp),
+                    Charsets.Blocks,
+                    10.dp,
+                    renderer = AsciiRenderer.Cpu,
+                    fit = ImageFit.Fit,
+                )
+            }
+            waitUntil(timeoutMillis = 5_000) {
+                mainClock.advanceTimeByFrame()
+                capture().countOf(Ink, 0, 22, 20, 44) == 440
+            }
+            assertEquals(20 * 22, capture().countOf(Paper, 0, 0, 20, 22))
+            assertEquals(20 * 22, capture().countOf(Paper, 0, 44, 20, 66))
+        }
+
+    @Test
+    fun cropCoversTheViewWithTheCentreOfTheImage() =
+        runAsciiTest(20, 66) {
+            // White in the middle third of a 3:1 image, black elsewhere, cropped into a tall view: only the white shows.
+            val bitmap = ImageBitmap(60, 20)
+            Canvas(bitmap).drawRect(20f, 0f, 40f, 20f, Paint().apply { color = Color.White })
+            setAsciiContent {
+                AsciiImage(
+                    bitmap,
+                    Modifier.size(20.dp, 66.dp),
+                    Charsets.Blocks,
+                    10.dp,
+                    renderer = AsciiRenderer.Cpu,
+                    fit = ImageFit.Crop,
+                )
+            }
+            waitUntil(timeoutMillis = 5_000) {
+                mainClock.advanceTimeByFrame()
+                capture().countOf(Ink) == 20 * 66
+            }
+        }
+
     @Test
     fun screenshots() {
         val grid =
