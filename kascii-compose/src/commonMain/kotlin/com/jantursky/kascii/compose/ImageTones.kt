@@ -9,6 +9,7 @@ import com.jantursky.kascii.core.Fields
 import com.jantursky.kascii.core.Rgb
 import kotlin.math.abs
 import kotlin.math.max
+import kotlin.math.pow
 
 /**
  * An image sampled into a [width] by [height] grid: a tone in 0..1 and an opaque ARGB color per sample, both row
@@ -39,6 +40,59 @@ public class ImageTones internal constructor(
 }
 
 /**
+ * Changes the tone of each sample of an image before its glyph is chosen. The adjustments apply in this order:
+ * [contrast], [gamma], [invert], then [threshold], and each result is clamped to 0..1. They change glyphs only:
+ * [SampledColors] still shows the pixels' own colors. [None] changes nothing.
+ *
+ * @property brightness Added to every tone, -1..1. 0 changes nothing.
+ * @property contrast Scales tones around 0.5. 1 changes nothing, above 1 spreads tones apart.
+ * @property gamma Raises tones to this power. 1 changes nothing, below 1 brightens midtones. Must be above 0.
+ * @property invert Replaces each tone `t` with `1 - t`.
+ * @property threshold When set, tones below it become 0 and the rest 1. Must be in 0..1.
+ */
+public data class ImageAdjust(
+    val brightness: Float = 0f,
+    val contrast: Float = 1f,
+    val gamma: Float = 1f,
+    val invert: Boolean = false,
+    val threshold: Float? = null,
+) {
+    init {
+        require(gamma > 0f) { "gamma must be above 0, got $gamma" }
+        require(threshold == null || threshold in 0f..1f) { "threshold must be in 0..1, got $threshold" }
+    }
+
+    /** The values that leave an image as sampled. */
+    public companion object {
+        /** No adjustment. */
+        public val None: ImageAdjust = ImageAdjust()
+    }
+}
+
+/**
+ * The tones of [tones] after [adjust], as a new array. The order is brightness, contrast, gamma, invert, then
+ * threshold, clamping to 0..1 after brightness and contrast, and after gamma.
+ */
+internal fun adjustTones(
+    tones: FloatArray,
+    adjust: ImageAdjust,
+): FloatArray {
+    if (adjust == ImageAdjust.None) return tones
+    return FloatArray(tones.size) { adjustTone(tones[it], adjust) }
+}
+
+internal fun adjustTone(
+    tone: Float,
+    adjust: ImageAdjust,
+): Float {
+    var t = ((tone + adjust.brightness - 0.5f) * adjust.contrast + 0.5f).coerceIn(0f, 1f)
+    if (adjust.gamma != 1f) t = t.pow(adjust.gamma).coerceIn(0f, 1f)
+    if (adjust.invert) t = 1f - t
+    adjust.threshold?.let { t = if (t >= it) 1f else 0f }
+    return t
+}
+
+/**
  * Colors each glyph with the average color of the pixels under its cell. Only [ascii] and [AsciiImage]
  * have pixels to sample; anywhere else glyphs take the theme ink.
  */
@@ -61,8 +115,10 @@ public fun ImageBitmap.toTones(
 }
 
 /** [SampledColors] made concrete with [tones]' colors; any other mode as it is. */
-internal fun ColorMode.withSamples(tones: ImageTones): ColorMode =
-    if (this === SampledColors) ColorMode.Source(tones.toColorField()) else this
+internal fun ColorMode.withSamples(
+    tones: ImageTones,
+    place: (ColorField) -> ColorField = { it },
+): ColorMode = if (this === SampledColors) ColorMode.Source(place(tones.toColorField())) else this
 
 internal fun sampleTones(
     pixels: IntArray,
