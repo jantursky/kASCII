@@ -4,6 +4,12 @@ All notable changes to kASCII are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Changed
+
+- The Firefox project runs in its own job, outside the demo gate, until its failure on the Linux runner is fixed.
+
+## [1.5.0] - 2026-12-19
+
 ### Added
 
 - `AsciiTree` takes `expanded`, `selected`, `onToggle` and `onSelect`. Folders open and close, rows can be selected, and each row is a separate accessible item with its expanded or selected state. Without these parameters the tree draws as before.
