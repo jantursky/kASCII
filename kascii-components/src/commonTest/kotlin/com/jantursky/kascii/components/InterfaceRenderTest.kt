@@ -3,6 +3,8 @@ package com.jantursky.kascii.components
 import com.jantursky.kascii.core.BoxStyle
 import com.jantursky.kascii.core.KasciiTheme
 import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class InterfaceRenderTest {
     private val theme = KasciiTheme.Dark
@@ -155,6 +157,110 @@ class InterfaceRenderTest {
             "|║ xyz ║|",
             "|╚═════╝|",
         )
+    }
+
+    private val sampleTree =
+        AsciiTreeNode(
+            "root",
+            listOf(
+                AsciiTreeNode(
+                    "src",
+                    listOf(AsciiTreeNode("App.kt"), AsciiTreeNode("util", listOf(AsciiTreeNode("Strings.kt")))),
+                ),
+                AsciiTreeNode("README.md"),
+            ),
+        )
+
+    @Test
+    fun treeStaticIsUnchanged() {
+        assertEquals(
+            listOf(
+                "root/",
+                "├── src/",
+                "│   ├── App.kt",
+                "│   └── util/",
+                "│       └── Strings.kt",
+                "└── README.md",
+            ),
+            renderTree(sampleTree),
+        )
+    }
+
+    @Test
+    fun treeCollapsedFolderHidesChildrenAndShowsMarker() {
+        val rows = treeRows(sampleTree, setOf(listOf("root")), markers = true)
+        assertEquals(listOf("▾ root/", "├── ▸ src/", "└── README.md"), rows.map { it.text })
+    }
+
+    @Test
+    fun treeOpenFoldersShowOpenMarkers() {
+        val rows = treeRows(sampleTree, null, markers = true)
+        assertEquals(
+            listOf(
+                "▾ root/",
+                "├── ▾ src/",
+                "│   ├── App.kt",
+                "│   └── ▾ util/",
+                "│       └── Strings.kt",
+                "└── README.md",
+            ),
+            rows.map { it.text },
+        )
+    }
+
+    @Test
+    fun treeInteractiveGridMarksFocusAndSelection() {
+        val rows = treeRows(sampleTree, setOf(listOf("root")), markers = true)
+        assertGrid(
+            renderTreeGrid(rows, listOf("root", "README.md"), 2, theme),
+            "| ▾ root/       |",
+            "| ├── ▸ src/    |",
+            "|>└── README.md<|",
+        )
+    }
+
+    @Test
+    fun calendarSundayFirst() {
+        // February 2026 starts on a Sunday, so the week starts with day 1 in the first column.
+        assertGrid(
+            renderCalendar(2026, 2, 14, 3, theme, firstDayOfWeek = 7),
+            "|        February 2026       |",
+            "| Su  Mo  Tu  We  Th  Fr  Sa |",
+            "|  1   2 ( 3)  4   5   6   7 |",
+            "|  8   9  10  11  12  13 [14]|",
+            "| 15  16  17  18  19  20  21 |",
+            "| 22  23  24  25  26  27  28 |",
+        )
+    }
+
+    @Test
+    fun calendarFirstWeekdayPlacesMonthStartColumn() {
+        // April 2026 starts on a Wednesday: the third column from Monday, the fourth from Sunday.
+        assertEquals(2, offset(2026, 4, 1))
+        assertEquals(3, offset(2026, 4, 7))
+        assertEquals(0, offset(2026, 2, 7))
+    }
+
+    @Test
+    fun calendarFirstWeekdayRejectsOutOfRange() {
+        assertFailsWith<IllegalArgumentException> { offset(2026, 4, 0) }
+        assertFailsWith<IllegalArgumentException> { offset(2026, 4, 8) }
+    }
+
+    @Test
+    fun shiftMonthWrapsAcrossYears() {
+        assertEquals(2027 to 1, shiftMonth(2026, 12, 1))
+        assertEquals(2026 to 12, shiftMonth(2027, 1, -1))
+        assertEquals(2026 to 7, shiftMonth(2026, 6, 1))
+    }
+
+    @Test
+    fun defaultStringsAreEnglish() {
+        val strings = AsciiStrings()
+        assertEquals("Previous month", strings.previousMonth)
+        assertEquals("Next month", strings.nextMonth)
+        assertEquals("expanded", strings.expanded)
+        assertEquals("collapsed", strings.collapsed)
     }
 
     @Test

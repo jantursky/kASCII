@@ -23,6 +23,55 @@ Every component renders from a pure function that builds a `Grid` and is covered
 | `AsciiTerminal`, `AsciiBootLog`, `AsciiNotFound` | Terminal screens. |
 | `AsciiDialog`, `AsciiToast`, `AsciiBadge`, `AsciiAvatar` | Overlays and small elements. |
 
+## Tree and calendar as controls
+
+`AsciiTree` and `AsciiCalendar` only draw when you pass them nothing extra. Pass state and callbacks and each row or day becomes its own accessible item. The component keeps no state of its own: a click reports the row or day, and you update the state you hold.
+
+### AsciiTree
+
+| Parameter | Meaning |
+| --- | --- |
+| `expanded: Set<List<String>>?` | The open folders, each as its label path from the root, for example `listOf("kascii", "core")`. `null` opens every folder. |
+| `selected: List<String>?` | The label path of the selected row. It is drawn in the accent colour. |
+| `onToggle: ((List<String>) -> Unit)?` | A folder row was clicked, or activated with Enter or Space. |
+| `onSelect: ((List<String>) -> Unit)?` | Any row was activated. A folder reports the selection, then the toggle. |
+
+Rows are identified by their label path, so two siblings with the same label open and select together. Give such nodes distinct labels.
+
+```kotlin
+var expanded by remember { mutableStateOf(setOf(listOf("kascii"))) }
+var selected by remember { mutableStateOf<List<String>?>(null) }
+AsciiTree(
+    root = project,
+    expanded = expanded,
+    selected = selected,
+    onToggle = { path -> expanded = if (path in expanded) expanded - setOf(path) else expanded + setOf(path) },
+    onSelect = { selected = it },
+)
+```
+
+### AsciiCalendar
+
+| Parameter | Meaning |
+| --- | --- |
+| `firstDayOfWeek: Int` | 1 for Monday (the default) through 7 for Sunday, as in ISO 8601. Other values throw. |
+| `onDayClick: ((Int) -> Unit)?` | A day was clicked, or activated with Enter or Space. Receives the day number. |
+| `onMonthChange: ((year, month) -> Unit)?` | A previous or next control was activated. Adds `<` and `>` to the title row and wraps December and January across the year. |
+
+```kotlin
+var year by remember { mutableIntStateOf(2026) }
+var month by remember { mutableIntStateOf(11) }
+var day by remember { mutableStateOf<Int?>(20) }
+AsciiCalendar(
+    year = year,
+    month = month,
+    selectedDay = day,
+    firstDayOfWeek = 7,
+    onDayClick = { day = it },
+    onMonthChange = { y, m -> year = y; month = m; day = null },
+)
+```
+
 ## Data
 
 `AsciiBarChart`, `AsciiLineChart`, `AsciiSparkline`, `AsciiCandlesticks`, `AsciiGauge`, `AsciiHeatmap`, `AsciiRadar`, `AsciiEqualizer`, `AsciiCpuMeters`, `AsciiHeartbeat`, `AsciiUptimeBar`, `AsciiPieChart` (Braille) and `AsciiStatCard`.

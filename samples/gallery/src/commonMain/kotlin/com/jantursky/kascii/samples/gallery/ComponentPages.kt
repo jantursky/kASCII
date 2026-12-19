@@ -13,6 +13,8 @@ import com.jantursky.kascii.samples.gallery.examples.CalendarExample
 import com.jantursky.kascii.samples.gallery.examples.ChartsExample
 import com.jantursky.kascii.samples.gallery.examples.DialogExample
 import com.jantursky.kascii.samples.gallery.examples.FormsExample
+import com.jantursky.kascii.samples.gallery.examples.InteractiveCalendarExample
+import com.jantursky.kascii.samples.gallery.examples.InteractiveTreeExample
 import com.jantursky.kascii.samples.gallery.examples.MetersExample
 import com.jantursky.kascii.samples.gallery.examples.ProgressExample
 import com.jantursky.kascii.samples.gallery.examples.SurfacesExample
@@ -65,8 +67,21 @@ val ComponentPages: List<Page> =
             Group.Components,
             "Tabs, tables and dates",
             "Tabs, tables, trees, a calendar and a clock. The caller owns the state and the date.",
-            listOf("TabsAndTablesExample", "CalendarExample"),
-        ) { ComponentsPage(it, { TabsAndTablesExample() }, { CalendarExample() }) },
+            listOf(
+                "TabsAndTablesExample",
+                "CalendarExample",
+                "InteractiveTreeExample",
+                "InteractiveCalendarExample",
+            ),
+        ) {
+            ComponentsPage(
+                it,
+                { TabsAndTablesExample() },
+                { CalendarExample() },
+                { InteractiveTreeExample() },
+                { InteractiveCalendarExample() },
+            )
+        },
         Page(
             "terminal",
             Group.Components,
