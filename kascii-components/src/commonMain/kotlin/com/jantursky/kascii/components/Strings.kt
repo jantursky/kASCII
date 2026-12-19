@@ -24,6 +24,10 @@ import androidx.compose.runtime.compositionLocalOf
  * @property columns the word for table columns.
  * @property row the word for a table row.
  * @property toneName how a toast announces its tone.
+ * @property previousMonth the name of a calendar's control that shows the month before.
+ * @property nextMonth the name of a calendar's control that shows the month after.
+ * @property expanded the state a folder row reports while it is open.
+ * @property collapsed the state a folder row reports while it is closed.
  */
 public data class AsciiStrings(
     val loading: String = "Loading",
@@ -56,6 +60,10 @@ public data class AsciiStrings(
     val columns: String = "columns",
     val row: String = "Row",
     val toneName: (AsciiTone) -> String = { it.name },
+    val previousMonth: String = "Previous month",
+    val nextMonth: String = "Next month",
+    val expanded: String = "expanded",
+    val collapsed: String = "collapsed",
 ) {
     init {
         require(monthNames.size == 12) { "monthNames needs 12 entries" }

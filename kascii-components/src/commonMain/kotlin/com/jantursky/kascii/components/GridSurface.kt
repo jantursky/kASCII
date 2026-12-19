@@ -4,6 +4,7 @@ import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -65,6 +66,28 @@ internal fun GridSurface(
         theme = theme,
     )
 }
+
+/**
+ * A transparent box the size of a [cols] by [rows] grid, for hit areas laid over a [GridSurface]. Children place
+ * themselves with [gridCell], so each lines up with the glyph cells the grid draws.
+ */
+@Composable
+internal fun CellOverlay(
+    cols: Int,
+    rows: Int,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    Box(modifier.size(CellWidth * cols, CellHeight * rows)) { content() }
+}
+
+/** Places a box over the glyph cells starting at ([col], [row]) and spanning [cols] by [rows] cells. */
+internal fun Modifier.gridCell(
+    col: Int,
+    row: Int,
+    cols: Int = 1,
+    rows: Int = 1,
+): Modifier = offset(CellWidth * col, CellHeight * row).size(CellWidth * cols, CellHeight * rows)
 
 /** A [GridSurface] for a control: at least 48dp square to touch, inverted while pressed. */
 @Composable
